@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProShop POS | بوابة التحميل والتواصل الرسمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #111827;
+      --card-hover: #1a2438;
+      --border: #1f2d45;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-dark: #059669;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #0f1d36 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* رأس الصفحة */
+    .header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-box {
+      width: 76px;
+      height: 76px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #10b981, #047857);
+      border: 2px solid rgba(245, 158, 11, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25);
+    }
+
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 390px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fcd34d;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* عناوين الأقسام */
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 15px;
+      border-radius: 4px;
+      background: var(--amber);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* بطاقات التحميل والروابط */
+    .link-btn {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .link-btn:hover {
+      background: var(--card-hover);
+      border-color: rgba(16, 185, 129, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .link-btn:active {
+      transform: scale(0.98);
+    }
+
+    .link-btn.featured {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(5, 150, 105, 0.08));
+      border: 1.5px solid rgba(16, 185, 129, 0.65);
+    }
+
+    .link-btn.pwa {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.07));
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+    }
+
+    .btn-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .featured .icon-wrap { background: rgba(16, 185, 129, 0.22); color: #34d399; }
+    .pwa .icon-wrap { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+
+    .btn-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .btn-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sub {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 0.65rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .dl-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      flex-shrink: 0;
+    }
+
+    .featured .dl-tag { background: var(--emerald); color: #052e16; }
+    .pwa .dl-tag { background: var(--amber); color: #1c1917; }
+
+    /* أزرار التواصل الاجتماعي */
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .social-btn {
+      text-decoration: none;
+      color: #fff;
+      border-radius: 15px;
+      padding: 13px 16px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .social-btn:hover { filter: brightness(1.08); transform: translateY(-2px); }
+    .social-btn:active { transform: scale(0.98); }
+
+    .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .btn-facebook { background: linear-gradient(135deg, #1877f2, #0d5bd9); }
+    .btn-instagram { background: linear-gradient(135deg, #f58529, #dd2a7b, #8134af); }
+
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .note-box {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #64748b;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- الهوية والشعار -->
+    <header class="header">
+      <div class="logo-box" aria-hidden="true">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l2-5h14l2 5" />
+          <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
+          <path d="M9 21v-6h6v6" />
+          <path d="M3 9h18" />
+        </svg>
+      </div>
+      <span class="badge">✨ آخر إصدار رسمي — محدث تلقائياً</span>
+      <h1>ProShop POS</h1>
+      <p>نظام تسيير المحلات والمخزون ونقاط البيع الاحترافي — اختر النسخة المناسبة لجهازك للتحميل المباشر أو تواصل معنا للتفعيل والدعم.</p>
+    </header>
+
+    <!-- القسم 1: نسخ الكمبيوتر (Windows) -->
+    <section>
+      <div class="section-title">تحميل نسخ الحاسوب (Windows)</div>
+      <div class="stack">
+        <!-- Windows 10/11 64-bit -->
+        <a class="link-btn featured" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win10-11-64bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 10 و 11 (64-bit) <span class="pill">الأكثر طلباً</span></span>
+              <span class="btn-sub">ملف تثبيت كامل لأغلب الأجهزة الحديثة</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <!-- Windows 10/11 32-bit -->
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win10-11-32bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 10 و 11 (32-bit)</span>
+              <span class="btn-sub">للأجهزة التي تعمل بنظام 32 بت فقط</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <!-- Windows 7/8 64-bit -->
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win7-8-64bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 7 و 8 (64-bit)</span>
+              <span class="btn-sub">نسخة متوافقة مع أجهزة ويندوز 7 و 8.1</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <!-- Windows 7/8 32-bit -->
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win7-8-32bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">ويندوز 7 و 8 (32-bit)</span>
+              <span class="btn-sub">للأجهزة القديمة الخفيفة بنظام 32 بت</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+
+        <!-- Portable 64-bit -->
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Portable-64bit.exe">
+          <div class="btn-right">
+            <div class="icon-wrap">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M3 15h6M6 12v6"/></svg>
+            </div>
+            <div class="btn-text">
+              <span class="btn-title">النسخة المحمولة (Portable 64-bit)</span>
+              <span class="btn-sub">تعمل مباشرة بدون تثبيت (تُحفظ على فلاشة أو سطح المكتب)</span>
+            </div>
+          </div>
+          <span class="dl-tag">تحميل ↓</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- القسم 2: نسخة الهاتف والويب -->
+    <section>
+      <div class="section-title">تطبيق الهاتف والمراقبة عن بُعد (PWA)</div>
+      <a class="link-btn pwa" href="https://pro-shop-pos.vercel.app" target="_blank" rel="noopener noreferrer">
+        <div class="btn-right">
+          <div class="icon-wrap">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          </div>
+          <div class="btn-text">
+            <span class="btn-title">فتح تطبيق الهاتف (أندرويد وآيفون)</span>
+            <span class="btn-sub">مراقبة المبيعات، الجرد الفوري بالكاميرا، والعمل أوفلاين</span>
+          </div>
+        </div>
+        <span class="dl-tag">فتح ←</span>
+      </a>
+    </section>
+
+    <!-- القسم 3: التواصل وصفحات البرنامج -->
+    <section>
+      <div class="section-title">التواصل، التفعيل وصفحات البرنامج</div>
+      <div class="social-grid">
+        <!-- ⚠️ استبدل 213XXXXXXXXX برقم واتساب الخاص بك بدون صفر البداية -->
+        <a class="social-btn btn-whatsapp" href="https://wa.me/213XXXXXXXXX?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20ProShop%20POS" target="_blank" rel="noopener noreferrer">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.87 11.87 0 0 0 5.76 1.47h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.65-.24-.38a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.89-9.89 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/></svg>
+          <span>تواصل معنا عبر واتساب (للتفعيل والدعم)</span>
+        </a>
+
+        <div class="social-row">
+          <!-- ⚠️ استبدل الرابط برابط صفحة فيسبوك الخاصة بالبرنامج -->
+          <a class="social-btn btn-facebook" href="https://facebook.com/YOUR_FACEBOOK_PAGE" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>
+            <span>فيسبوك</span>
+          </a>
+
+          <!-- ⚠️ استبدل الرابط برابط صفحة إنستغرام الخاصة بالبرنامج -->
+          <a class="social-btn btn-instagram" href="https://instagram.com/YOUR_INSTAGRAM_PAGE" target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+            <span>إنستغرام</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="note-box">
+      💡 <strong>ملاحظة:</strong> التحديث فوق نسخة قديمة يحفظ جميع بياناتك ومبيعاتك تلقائياً.<br />
+      في حال ظهر تحذير Windows SmartScreen اضغط <strong>More info</strong> ثم <strong>Run anyway</strong>.
+    </div>
+
+    <footer class="footer">© 2026 ProShop POS — جميع الحقوق محفوظة</footer>
+  </main>
+</body>
+</html>
