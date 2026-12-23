@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProShop POS | بوابة التحميل المباشر</title>
+  <title>ThikaPOS | بوابة التحميل المباشر — ثقة لتسيير المحلات</title>
+  <link rel="icon" type="image/png" href="https://thikapos.com/thikapos-logo.png" />
+  <link rel="apple-touch-icon" href="https://thikapos.com/thikapos-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet" />
@@ -74,18 +76,28 @@
     }
 
     .logo-box {
-      width: 72px;
-      height: 72px;
+      width: 76px;
+      height: 76px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #10b981, #047857);
+      background: linear-gradient(135deg, #0d1424, #111827);
       border: 2px solid rgba(212, 175, 55, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
       box-shadow: 0 12px 30px rgba(16, 185, 129, 0.25);
     }
 
-    .header h1 { font-size: 1.65rem; font-weight: 900; letter-spacing: -0.3px; }
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .header h1 { font-size: 1.7rem; font-weight: 900; letter-spacing: -0.3px; }
+    .header h1 span { color: var(--emerald); }
+    .header .sub-brand { font-size: 0.85rem; color: #fcd34d; font-weight: 800; margin-top: -6px; }
     .header p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; max-width: 410px; }
 
     .badge {
@@ -198,23 +210,23 @@
 
     <header class="header">
       <div class="logo-box" aria-hidden="true">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 9l2-5h14l2 5" />
-          <path d="M3 9v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9" />
-          <path d="M9 21v-6h6v6" />
-          <path d="M3 9h18" />
-        </svg>
+        <img
+          src="https://thikapos.com/thikapos-logo.png"
+          alt="ThikaPOS"
+          onerror="this.style.display='none';"
+        />
       </div>
       <span class="badge">✨ بوابة التحميل الرسمية — محدثة تلقائياً</span>
-      <h1>ProShop POS</h1>
-      <p>اختر النسخة المناسبة لجهازك للتحميل المباشر (تشمل أسبوعاً مجانياً للتجربة)، أو افتح تطبيق الهاتف.</p>
+      <h1>Thika<span>POS</span></h1>
+      <div class="sub-brand">ثقة لتسيير المحلات</div>
+      <p>اختر النسخة المناسبة لجهازك للتحميل المباشر (تشمل أسبوعاً مجانياً للتجربة)، أو افتح تطبيق الهاتف مباشرةً.</p>
     </header>
 
     <!-- نسخ الكمبيوتر -->
     <section>
       <div class="section-title">تحميل نسخ الحاسوب (Windows)</div>
       <div class="stack">
-        <a class="link-btn featured" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win10-11-64bit.exe">
+        <a class="link-btn featured" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ThikaPOS-Win10-11-64bit.exe">
           <div class="btn-right">
             <div class="icon-wrap">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
@@ -227,7 +239,7 @@
           <span class="dl-tag">تحميل ↓</span>
         </a>
 
-        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win10-11-32bit.exe">
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ThikaPOS-Win10-11-32bit.exe">
           <div class="btn-right">
             <div class="icon-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 3V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21L11.5 19.75V12.5Z"/></svg>
@@ -240,7 +252,7 @@
           <span class="dl-tag">تحميل ↓</span>
         </a>
 
-        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win7-8-64bit.exe">
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ThikaPOS-Win7-8-64bit.exe">
           <div class="btn-right">
             <div class="icon-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
@@ -253,7 +265,7 @@
           <span class="dl-tag">تحميل ↓</span>
         </a>
 
-        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Win7-8-32bit.exe">
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ThikaPOS-Win7-8-32bit.exe">
           <div class="btn-right">
             <div class="icon-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
@@ -266,7 +278,7 @@
           <span class="dl-tag">تحميل ↓</span>
         </a>
 
-        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ProShop-POS-Portable-64bit.exe">
+        <a class="link-btn" href="https://github.com/proshop-pos-dz/downloads/releases/latest/download/ThikaPOS-Portable-64bit.exe">
           <div class="btn-right">
             <div class="icon-wrap">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M3 15h6M6 12v6"/></svg>
@@ -284,14 +296,14 @@
     <!-- نسخة الهاتف -->
     <section>
       <div class="section-title">تطبيق الهاتف والمراقبة عن بُعد (PWA)</div>
-      <a id="pwa-link" class="link-btn pwa" href="https://pro-shop-pos.vercel.app" target="_blank" rel="noopener noreferrer">
+      <a id="pwa-link" class="link-btn pwa" href="https://thikapos.com" target="_blank" rel="noopener noreferrer">
         <div class="btn-right">
           <div class="icon-wrap">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
           </div>
           <div class="btn-text">
             <span class="btn-title">فتح تطبيق الهاتف (أندرويد وآيفون)</span>
-            <span class="btn-sub">مراقبة المبيعات، الجرد الفوري بالكاميرا، والعمل أوفلاين</span>
+            <span class="btn-sub">thikapos.com — مراقبة المبيعات، الجرد بالكاميرا، والعمل أوفلاين</span>
           </div>
         </div>
         <span class="dl-tag">فتح ←</span>
@@ -317,7 +329,7 @@
       في حال ظهر تحذير Windows SmartScreen اضغط <strong>More info</strong> ثم <strong>Run anyway</strong>.
     </div>
 
-    <footer class="footer">© 2026 ProShop POS — جميع الحقوق محفوظة</footer>
+    <footer class="footer">© 2026 ThikaPOS (thikapos.com) — جميع الحقوق محفوظة</footer>
   </main>
 
   <script>
@@ -341,7 +353,7 @@
         const phone = String(parseVal(f.whatsapp) || "").replace(/[^0-9]/g, "");
         const waBtn = document.getElementById("wa-link");
         if (phone.length >= 9) {
-          const msg = encodeURIComponent("مرحباً، قمت بتحميل ProShop POS وأحتاج مساعدة أو تفعيل");
+          const msg = encodeURIComponent("مرحباً، قمت بتحميل ThikaPOS (ثقة لتسيير المحلات) وأحتاج مساعدة أو تفعيل");
           waBtn.href = `https://wa.me/${phone}?text=${msg}`;
         }
 
